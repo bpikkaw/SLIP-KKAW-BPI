@@ -267,9 +267,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f0f2f8;min-height:10
     <div class="login-title">KKAW BPI</div>
     <div class="login-sub">Koperasi Konsumen Amanah Warga<br>Yayasan BPI Bandung</div>
     <div class="form-group">
-      <label class="form-label">No. Registrasi</label>
-      <input class="form-input" id="inp-noreg" type="number" placeholder="Contoh: 24002" onkeydown="if(event.key==='Enter')doLogin()">
-    </div>
+  <label class="form-label">Username</label>
+  <input class="form-input" id="inp-noreg" type="text" placeholder="Masukkan username" onkeydown="if(event.key==='Enter')doLogin()">
+</div>
     <div class="form-group">
       <label class="form-label">Password</label>
       <input class="form-input" id="inp-pass" type="password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')doLogin()">
@@ -478,10 +478,10 @@ async function doLogin(){
   const noreg=document.getElementById('inp-noreg').value.trim();
   const pass =document.getElementById('inp-pass').value.trim();
   const btn  =document.getElementById('btn-login');
-  if(!noreg||!pass){ err.textContent='No. Registrasi dan Password wajib diisi.'; err.classList.add('show'); return; }
+  if(!noreg||!pass){ err.textContent='Username dan Password wajib diisi.'; err.classList.add('show'); return; }
   btn.disabled=true; setLoading(true);
   try{
-    const res = await fetch(SCRIPT_URL+'?action=login&noreg='+encodeURIComponent(noreg)+'&pass='+encodeURIComponent(pass));
+    const res = await fetch(SCRIPT_URL+'?action=login&user='+encodeURIComponent(noreg)+'&pass='+encodeURIComponent(pass));
     const data = await res.json();
     if(data.status==='ok' && data.member){
       resetLoginAttempts();
