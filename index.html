@@ -554,10 +554,10 @@ function renderSlip(m){
   html+=`<div class="totsim-hd"><div class="totsim-hd-lbl">Total Simpanan</div></div>`;
   html+=tsRow('Total Simpanan Pokok',Tpokok)+tsRow('Total Simpanan Wajib',Twajib)+tsRow('Total Simpanan Sukarela',Tsukarela)+tsRow('Total Simpanan THR (IDUL FITRI)',Tthr)+tsRow('Total Simpanan Qurban (IDUL ADHA)',Tqurban)+tsRow('Total Simpanan Hari Koperasi',Tharkop);
   html+=`<div class="grand"><span class="grand-lbl">Total Simpanan</span><div class="grand-right"><span class="grand-rp">Rp</span><span class="grand-val">${rp(totalSim)}</span></div></div>`;
-  html+=`<div class="slip-foot"><div class="slip-foot-txt">Diterbitkan otomatis oleh sistem KKAW BPI periode · ${periodeSlip}</div></div>`;
+  html+=`<div class="slip-foot"><div class="slip-foot-txt">Diterbitkan otomatis oleh sistem KKAW BPI · Diupdate: <span id="foot-update">-</span></div></div>`;
   document.getElementById('slip-body').innerHTML=html;
   document.getElementById('simulasi-panel').classList.remove('show');
-  fetchUpdateTerakhir('foot-update', 'slip-date-update');
+  fetchUpdateTerakhir();
 }
 
 // ======================= GET TARIF PREMI =======================
@@ -694,8 +694,13 @@ async function fetchUpdateTerakhir() {
     const res = await fetch(SCRIPT_URL + '?action=getUpdateTerakhir');
     const data = await res.json();
     if (data.status === 'ok') {
-      const el = document.getElementById('info-update');
-      if (el) el.textContent = 'Terakhir diupdate: ' + data.update_terakhir;
+      const t = data.update_terakhir;
+      const elInfo = document.getElementById('info-update');
+      if (elInfo) elInfo.textContent = 'Terakhir diupdate: ' + t;
+      const elDate = document.getElementById('slip-date');
+      if (elDate) elDate.textContent = 'Diupdate: ' + t;
+      const elFoot = document.getElementById('foot-update');
+      if (elFoot) elFoot.textContent = t;
     }
   } catch(e) {}
 }
