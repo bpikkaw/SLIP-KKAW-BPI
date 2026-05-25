@@ -300,7 +300,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f0f2f8;min-height:10
   <div class="slip-card">
     <div class="slip-head">
       <div class="slip-head-title">Slip Potongan — K K A W &nbsp; B P I</div>
-      <div class="slip-head-date" id="slip-date-update">—</div>
+      <div class="slip-head-date" id="slip-date">—</div>
     </div>
     <div class="slip-id">
       <img src="https://i.ibb.co/Fqch07FC/logo-kkaw-bpi-png.png" alt="KKAW BPI" width="60" height="60">
@@ -554,7 +554,7 @@ function renderSlip(m){
   html+=`<div class="totsim-hd"><div class="totsim-hd-lbl">Total Simpanan</div></div>`;
   html+=tsRow('Total Simpanan Pokok',Tpokok)+tsRow('Total Simpanan Wajib',Twajib)+tsRow('Total Simpanan Sukarela',Tsukarela)+tsRow('Total Simpanan THR (IDUL FITRI)',Tthr)+tsRow('Total Simpanan Qurban (IDUL ADHA)',Tqurban)+tsRow('Total Simpanan Hari Koperasi',Tharkop);
   html+=`<div class="grand"><span class="grand-lbl">Total Simpanan</span><div class="grand-right"><span class="grand-rp">Rp</span><span class="grand-val">${rp(totalSim)}</span></div></div>`;
-  html+=`<div class="slip-foot"><div class="slip-foot-txt">Diterbitkan otomatis oleh sistem KKAW BPI · Diupdate: <span id="foot-update">-</span></div></div>`;
+  html+=`<div class="slip-foot"><div class="slip-foot-txt">Diterbitkan otomatis oleh sistem KKAW BPI periode · ${periodeSlip}</div></div>`;
   document.getElementById('slip-body').innerHTML=html;
   document.getElementById('simulasi-panel').classList.remove('show');
   fetchUpdateTerakhir('foot-update', 'slip-date-update');
@@ -689,17 +689,13 @@ async function downloadSlipJPG(){
 }
 
 // ======================= UPDATE TERAKHIR =======================
-async function fetchUpdateTerakhir(footId, headId) {
+async function fetchUpdateTerakhir() {
   try {
     const res = await fetch(SCRIPT_URL + '?action=getUpdateTerakhir');
     const data = await res.json();
     if (data.status === 'ok') {
-      const elInfo = document.getElementById('info-update');
-      if (elInfo) elInfo.textContent = 'Terakhir diupdate: ' + data.update_terakhir;
-      const elFoot = document.getElementById(footId || 'foot-update');
-      if (elFoot) elFoot.textContent = data.update_terakhir;
-      const elHead = document.getElementById(headId || 'slip-date-update');
-      if (elHead) elHead.textContent = 'Diupdate: ' + data.update_terakhir;
+      const el = document.getElementById('info-update');
+      if (el) el.textContent = 'Terakhir diupdate: ' + data.update_terakhir;
     }
   } catch(e) {}
 }
