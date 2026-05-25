@@ -296,6 +296,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f0f2f8;min-height:10
       <button class="btn-out" onclick="doLogout()">Keluar</button>
     </div>
   </div>
+  <div id="info-update" style="font-size:11px;color:#888;margin-bottom:8px;text-align:right;"></div>
   <div class="slip-card">
     <div class="slip-head">
       <div class="slip-head-title">Slip Potongan — K K A W &nbsp; B P I</div>
@@ -556,6 +557,7 @@ function renderSlip(m){
   html+=`<div class="slip-foot"><div class="slip-foot-txt">Diterbitkan otomatis oleh sistem KKAW BPI periode · ${periodeSlip}</div></div>`;
   document.getElementById('slip-body').innerHTML=html;
   document.getElementById('simulasi-panel').classList.remove('show');
+  fetchUpdateTerakhir();
 }
 
 // ======================= GET TARIF PREMI =======================
@@ -686,6 +688,20 @@ async function downloadSlipJPG(){
   btn.textContent=orig; btn.disabled=false;
 }
 
+// ======================= UPDATE TERAKHIR =======================
+async function fetchUpdateTerakhir() {
+  try {
+    const res = await fetch(SCRIPT_URL + '?action=getUpdateTerakhir');
+    const data = await res.json();
+    if (data.status === 'ok') {
+      const el = document.getElementById('info-update');
+      if (el) el.textContent = 'Terakhir diupdate: ' + data.update_terakhir;
+    }
+  } catch(e) {}
+}
+
+
+
 // ======================= LOGOUT =======================
 function doLogout(){
   document.getElementById('slip-wrap').style.display='none';
@@ -720,6 +736,8 @@ const savedMember = loadSession();
 if(savedMember){
   currentMember = savedMember;
   renderSlip(currentMember);
+} else {
+  fetchUpdateTerakhir();
 }
 
 // Auto logout setelah sesi habis (cek tiap 30 detik)
