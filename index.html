@@ -262,7 +262,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     <div class="drawer-divider"></div>
     <button class="drawer-item danger" onclick="closeDrawer();doLogout();">Keluar</button>
   </div>
-  <div class="drawer-foot">KKAW BPI, Sistem Slip Potongan v2.5.0</div>
+  <div class="drawer-foot">KKAW BPI, Sistem Slip Potongan v2.5.1</div>
 </div>
 
 <!-- LOGIN -->
@@ -601,15 +601,15 @@ function renderSlip(m){
   };
 
   let html='';
-  html+=`<div class="req"><div class="req-lbl">Permintaan Potongan KKAW</div><div class="req-val">Rp ${rp(jlhPotongan)}</div>${jlhPotongan>0?`<div class="req-bilang">${terbilang(jlhPotongan)} rupiah</div>`:''}</div>`;
-  html+=`<div class="bagian">${kepala('A. Jumlah Potongan Tabungan',jlhSim)}`;
+  html+=`<div class="req"><div class="req-lbl">Jumlah Pembayaran ke KKAW</div><div class="req-val">Rp ${rp(jlhPotongan)}</div>${jlhPotongan>0?`<div class="req-bilang">${terbilang(jlhPotongan)} rupiah</div>`:''}</div>`;
+  html+=`<div class="bagian">${kepala('A. Jumlah Pembayaran Tabungan',jlhSim)}`;
   html+=dRow('Simp. Pokok',simPokok)+dRow('Simp. Wajib',simWajib)+dRow('Simp. Sukarela',simSukarela)+dRow('Simpanan THR',simThr)+dRow('Simpanan Qurban',simQurban)+dRow('Dansos',simDansos)+dRow('Simpanan Harkop',simHarkop)+`</div>`;
   const adaUang=cicilanUang||pokokUang||jasaUang||tenorUang||tnrDibayarU||sistenU;
-  html+=`<div class="bagian">${kepala('B. Jumlah Potongan Pinjaman Uang',cicilanUang)}`;
+  html+=`<div class="bagian">${kepala('B. Jumlah Pembayaran Pinjaman Uang',cicilanUang)}`;
   html+=adaUang?dRow('Pokok',pokokUang)+dRow('Jasa',jasaUang)+tenorBlok(tenorUang,tnrDibayarU,sistenU):`<div class="kosong">Tidak ada pinjaman uang.</div>`;
   html+=`</div>`;
   const adaBarang=cicilanBar||pokokBar||jasaBar||pinjToko||tenorBar||tnrDibayarB||sistenB;
-  html+=`<div class="bagian">${kepala('C. Jumlah Potongan Pinjaman Barang',cicilanBar)}`;
+  html+=`<div class="bagian">${kepala('C. Jumlah Pembayaran Pinjaman Barang',cicilanBar)}`;
   html+=adaBarang?dRow('Pokok',pokokBar)+dRow('Jasa',jasaBar)+dRow('Belanja Toko',pinjToko)+tenorBlok(tenorBar,tnrDibayarB,sistenB):`<div class="kosong">Tidak ada pinjaman barang.</div>`;
   html+=`</div>`;
   if(pelunasanU>0||pelunasanB>0){
